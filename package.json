@@ -1,0 +1,25 @@
+{
+  "name": "@practical-computer/streamed-response",
+  "version": "0.1.0",
+  "description": "A networking primitive for web apps, using Declarative Partial Updates",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["Declarative Partial Updates", "reactivity", "fetch"],
+  "author": "Practical Computer",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/practical-computer/streamed-response"
+  }
+}
