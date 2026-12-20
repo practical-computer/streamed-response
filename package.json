@@ -4,7 +4,8 @@
   "description": "A networking primitive for web apps, using Declarative Partial Updates",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "rolldown -c"
   },
   "keywords": [
     "Declarative Partial Updates",
