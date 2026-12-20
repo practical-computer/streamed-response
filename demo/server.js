@@ -31,9 +31,14 @@ const isStreamedResponse = (req) => {
   req.accepts([MIMEType, "html"]) == MIMEType
 }
 
-app.get('/', (req, res) => {
-  res.render('index')
-})
+const staticRoutes = {
+  "/": "index",
+  "/1-processing-instructions": "1-processing-instructions",
+}
+
+for (let [route, partial] of Object.entries(staticRoutes)) {
+  app.get(route, (req, res) => { res.render(partial) })
+}
 
 app.listen(port, () => {
   console.log(`Example app listening on http://localhost:${port}`)

@@ -1,21 +1,22 @@
 <%- include("header"); %>
 
-<p>Hello there</p>
+<section>
+  <em>Check out some of the demos on the sidebar</em>
+</section>
 
-<div>
-  <?marker name="placeholder">
-</div>
+<section>
+  <h2>References</h2>
 
-<?start name="another-placeholder">
-  <em>Loading…</em>
-<?end>
+  <% references = [
+    "https://developer.chrome.com/docs/web-platform/declarative-partial-updates",
+    "https://blog.practical.computer/2026/12/19/declarative-partial-updates-the-evolution.html"
+  ] %>
 
-<template for="placeholder">
-  Here is some <em>HTML content</em>
-</template>
-
-<template for="another-placeholder">
-  Here is some other <strong>HTML content</strong>!
-</template>
+  <ul>
+    <% references.forEach(url => { %>
+      <li><a href="<%= url %>"><%= url %>></a></li>
+    <% }); %>
+  </ul>
+</section>
 
 <%- include("footer"); %>
