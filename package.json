@@ -28,6 +28,7 @@
     "url": "https://github.com/practical-computer/streamed-response"
   },
   "optionalDependencies": {
+    "html-setters-polyfill": "^0.1.1",
     "template-for-polyfill": "^0.1.1"
   },
   "devDependencies": {
