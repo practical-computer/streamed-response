@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streamed Response Demo</title>
+  <script src="/client.js" type="module"></script>
+</head>
+<body>
+  <p>Hello there</p>
+
+  <div>
+    <?marker name="placeholder">
+  </div>
+
+  <?start name="another-placeholder">
+    <em>Loading…</em>
+  <?end>
+
+  <template for="placeholder">
+    Here is some <em>HTML content</em>
+  </template>
+
+  <template for="another-placeholder">
+    Here is some other <strong>HTML content</strong>!
+  </template>
+</body>
+</html>
