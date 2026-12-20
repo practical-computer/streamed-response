@@ -1,28 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Streamed Response Demo</title>
-  <script src="/client.js" type="module"></script>
-</head>
-<body>
-  <p>Hello there</p>
+<%- include("header"); %>
 
-  <div>
-    <?marker name="placeholder">
-  </div>
+<p>Hello there</p>
 
-  <?start name="another-placeholder">
-    <em>Loading…</em>
-  <?end>
+<div>
+  <?marker name="placeholder">
+</div>
 
-  <template for="placeholder">
-    Here is some <em>HTML content</em>
-  </template>
+<?start name="another-placeholder">
+  <em>Loading…</em>
+<?end>
 
-  <template for="another-placeholder">
-    Here is some other <strong>HTML content</strong>!
-  </template>
-</body>
-</html>
+<template for="placeholder">
+  Here is some <em>HTML content</em>
+</template>
+
+<template for="another-placeholder">
+  Here is some other <strong>HTML content</strong>!
+</template>
+
+<%- include("footer"); %>
