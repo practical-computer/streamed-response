@@ -6,7 +6,11 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["Declarative Partial Updates", "reactivity", "fetch"],
+  "keywords": [
+    "Declarative Partial Updates",
+    "reactivity",
+    "fetch"
+  ],
   "author": "Practical Computer",
   "license": "MIT",
   "devEngines": {
@@ -21,5 +25,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/practical-computer/streamed-response"
+  },
+  "optionalDependencies": {
+    "template-for-polyfill": "^0.1.1"
   }
 }
