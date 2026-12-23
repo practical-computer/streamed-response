@@ -1,0 +1,14 @@
+<h1>Hello from the fallback</h1>
+
+<section>
+  <header slot="header">This is a fallback from the server, or a non-streamed response.</header>
+
+  <h2>Timestamp</h2>
+  <p><code>{{ timestamp }}</code></p>
+
+  <h2>Query Params</h2>
+  <pre><code>{{ query | dump }}</code></pre>
+
+  <h2>Request Body</h2>
+  <pre><code>{{ body | dump }}</code></pre>
+</section>

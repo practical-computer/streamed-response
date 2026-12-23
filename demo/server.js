@@ -24,10 +24,26 @@ const isStreamedResponse = (req) => {
   req.accepts([MIMEType, "html"]) == MIMEType
 }
 
-app.all("/example-streamed-response", (req, res) => {
-  const name = req.body?.name || req.query?.name
-  res.render("example-streamed-response", {name: name, timestamp: Temporal.Now.plainDateTimeISO()})
-})
+
+const routes = {
+  "/example-1": {
+    streaming: "example-streamed-response",
+    fallback: "example-fallback-response"
+  },
+}
+
+for (let [route, partials] of Object.entries(routes)) {
+  app.get(route, (req, res) => {
+    let partial
+    if (isStreamedResponse(req)) {
+      partial = partials.streaming
+    } else {
+      partial = partials.fallback
+    }
+
+    res.render(partial, { query: req.query, body: req.body, timestamp: Temporal.Now.plainDateTimeISO() })
+  })
+}
 
 app.listen(port, () => {
   console.log(`Demo app listening on http://localhost:${port}`)
