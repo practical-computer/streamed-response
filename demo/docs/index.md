@@ -78,5 +78,5 @@ And that's...kind of it? With this approach:
 
 Want to learn more?
 - Read the ethos
-- See some examples
+- [See some examples](/examples)
 - Review the Prior Art and References
