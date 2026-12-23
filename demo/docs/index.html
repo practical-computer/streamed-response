@@ -6,6 +6,7 @@ eleventyNavigation:
   order: 1
 ---
 
+{% markdown %}
 Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
 
 It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later:
@@ -14,9 +15,9 @@ It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace inv
   <div>
     <?marker name="placeholder">
   </div>
-  
+
   ...
-  
+
   <template for="placeholder">
     Here is some <em>HTML content</em>!
   </template>
@@ -35,7 +36,7 @@ Similar to modern `form` elements, the `stream-target` can be an ancestor, or de
 <stream-target id="my-custom-id">
 	<!-- Form that streams a response -->
 	<form action="/example" data-stream-target>...</form>
-	
+
 	<!-- Regular form -->
 	<form action="/example">...</form>
 </stream-target>
@@ -55,14 +56,14 @@ Event handlers on the `Navigation API` wait for `navigate` events sourced from t
 ```js {.example}
 navigation.addEventListener("navigate", (event) => {
 	//...
-	
+
 	event.intercept({
 		// ...
 		const response = await fetch(event.destination, {
 			headers: {"Accept": "application/vnd.streamed-response+html"},
 			body: event.formData
 		})
-		
+
 		response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe());
 	})
 })
@@ -80,3 +81,5 @@ Want to learn more?
 - Read the ethos
 - [See some examples](/examples)
 - Review the Prior Art and References
+
+{% endmarkdown %}
