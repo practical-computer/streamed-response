@@ -1,3 +1,9 @@
+// build docs before trying to load demo
+import Eleventy from "@11ty/eleventy"
+
+let elev = new Eleventy();
+await elev.write();
+
 // Express App
 import nunjucks from 'nunjucks'
 import express from 'express'
