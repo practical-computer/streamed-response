@@ -5,8 +5,6 @@ eleventyNavigation:
   key: "Home"
 ---
 
-{% import "code-block.njk" as code_block %}
-
 Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
 
 It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later:

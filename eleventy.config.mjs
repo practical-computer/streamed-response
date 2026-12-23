@@ -1,11 +1,26 @@
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import markdownItAttrs from "markdown-it-attrs";
+import { rolldown } from "rolldown"
 
-export default async function(eleventyConfig) {
+async function buildJS() {
+  const bundle = await rolldown({
+    input: {
+      "app": "demo/docs/scripts/app.js",
+      "polyfills": "demo/docs/scripts/polyfills.js"
+    },
+  })
+
+  await bundle.write({format: 'esm', dir: "_site"})
+}
+
+export default async function (eleventyConfig) {
+  eleventyConfig.on("eleventy.before", async ({ directories, runMode, outputMode }) => {
+    await buildJS()
+  });
+
   eleventyConfig.addPlugin(eleventyNavigationPlugin)
 
   eleventyConfig.addWatchTarget("./src");
-  eleventyConfig.addPassthroughCopy("demo/docs/**/*.js")
   eleventyConfig.addPassthroughCopy("demo/docs/**/*.css")
 
   eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(markdownItAttrs) )
