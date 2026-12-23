@@ -21,27 +21,28 @@ app.use(express.urlencoded({ extended: true })) // for parsing application/x-www
 const multipartEncoding = multer().none()
 
 const isStreamedResponse = (req) => {
-  req.accepts([MIMEType, "html"]) == MIMEType
+  return req.accepts([MIMEType, "html"]) == MIMEType
 }
 
 
 const routes = {
   "/example-1": {
-    streaming: "example-streamed-response",
+    target: "example-1",
+    streaming: "example-replace-response",
     fallback: "example-fallback-response"
   },
 }
 
-for (let [route, partials] of Object.entries(routes)) {
+for (let [route, options] of Object.entries(routes)) {
   app.get(route, (req, res) => {
     let partial
     if (isStreamedResponse(req)) {
-      partial = partials.streaming
+      partial = options.streaming
     } else {
-      partial = partials.fallback
+      partial = options.fallback
     }
 
-    res.render(partial, { query: req.query, body: req.body, timestamp: Temporal.Now.plainDateTimeISO() })
+    res.render(partial, { target: options.target, query: req.query, body: req.body, timestamp: Temporal.Now.plainDateTimeISO() })
   })
 }
 

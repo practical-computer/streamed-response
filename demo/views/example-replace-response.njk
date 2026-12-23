@@ -1,0 +1,15 @@
+<template for="{{target}}">
+  <?start name="{{target}}">
+    <wa-card>
+      <header slot="header">This was streamed in from a server</header>
+      <dl>
+        <dt>Request Time</dt>
+        <dd><code>{{timestamp}}</code></dd>
+        <dt>Query Params</dt>
+        <wa-code-highlighter language="json">{{ query | dump }}</wa-code-highlighter>
+        <dt>Request Body</dt>
+        <wa-code-highlighter language="json">{{ body | dump }}</wa-code-highlighter>
+      </dl>
+    </wa-card>
+  <?end>
+</template>

@@ -16,8 +16,20 @@ At the fundamental level, streaming responses always have this flow:
 
 When a `form` or `a` element have a `data-stream-target`, that element’s triggered navigation will (generally) be considered for streaming navigation (check the Guidelines for caveats)
 
+<stream-target>
+  <?marker name="example-1">
+
+  <form action="/example-1" method="put" data-stream-target>
+    <label>Enter your name</label>
+    <input name="name">
+    <button type="submit">
+      Stream in a response
+    </button>
+  </form>
+</stream-target>
+
 ```html {.example}
-<stream-target id="my-custom-id">
+<stream-target>
 	<!-- Form that streams a response -->
 	<form action="/example" data-stream-target><!-- ... --></form>
 	

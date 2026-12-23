@@ -5,7 +5,7 @@ export default defineConfig([
     input: {
       "index": "src/index.js",
       "stream-target": "src/stream-target.js",
-      "streamed-response": "src/streamed-response.js",
+      "navigation-api-event-handler": "src/navigation-api-event-handler.js",
     }
   }
 ])
