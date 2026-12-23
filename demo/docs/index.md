@@ -3,6 +3,7 @@ layout: docs
 title: "Home"
 eleventyNavigation:
   key: "Home"
+  order: 1
 ---
 
 Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
@@ -23,14 +24,14 @@ It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace inv
 
 Standard links and forms can be designated to request streamed responses:
 
-```
+```html {.example}
 <a href="/example" data-stream-target>...</a>
 <form action="/example" data-stream-target>...</form>
 ```
 
 Similar to modern `form` elements, the `stream-target` can be an ancestor, or decoupled from the triggering element:
 
-```html
+```html {.example}
 <stream-target id="my-custom-id">
 	<!-- Form that streams a response -->
 	<form action="/example" data-stream-target>...</form>
@@ -44,13 +45,14 @@ Similar to modern `form` elements, the `stream-target` can be an ancestor, or de
 ```
 
 Programmatic calls are also supported by setting a `streamTarget` in their `info`:
-```js
+
+```js {.example}
 navigation.navigate("/example", { info: { streamTarget: "my-custom-id" }})
 ```
 
 Event handlers on the `Navigation API` wait for `navigate` events sourced from these designated elements or programmatic calls, then make a `fetch` request for a streamed response. The response is appended to the `<stream-target>`:
 
-```js
+```js {.example}
 navigation.addEventListener("navigate", (event) => {
 	//...
 	
