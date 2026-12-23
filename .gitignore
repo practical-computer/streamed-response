@@ -83,6 +83,7 @@ out
 dist
 .output
 demo/bundled
+_site
 
 # NitroJS
 .nitro/

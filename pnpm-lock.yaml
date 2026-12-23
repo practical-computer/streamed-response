@@ -188,15 +188,18 @@ importers:
       '@11ty/eleventy':
         specifier: ^3.1.8
         version: 3.1.8
-      ejs:
-        specifier: ^7.0.2
-        version: 7.0.2
+      '@11ty/eleventy-navigation':
+        specifier: ^1.0.5
+        version: 1.0.5
       express:
         specifier: ^5.3.0
         version: 5.3.0
       multer:
         specifier: ^2.5.0
         version: 2.5.0
+      nunjucks:
+        specifier: ^3.2.4
+        version: 3.2.4
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -230,6 +233,9 @@ packages:
     resolution: {integrity: sha512-cwReJlQtIZsFuwMhm2fXwwjj+uUVvRkuoESgDtR5Mg9tY2qRj8UbNC8xhYRBuYVpACd3E09CxGPkk/Qj15Zo+A==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@11ty/eleventy-navigation@1.0.5':
+    resolution: {integrity: sha512-zb6xe29cM9viSdYtZywKIkJw2HIROyBINdBcFWC9uD0c/jYOTAex5nwy3HNEuh5t6/Ld/S9V4gEizfmeYuYpCQ==}
 
   '@11ty/eleventy-plugin-bundle@3.0.7':
     resolution: {integrity: sha512-QK1tRFBhQdZASnYU8GMzpTdsMMFLVAkuU0gVVILqNyp09xJJZb81kAS3AFrNrwBCsgLxTdWHJ8N64+OTTsoKkA==}
@@ -510,11 +516,6 @@ packages:
 
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
-
-  ejs@7.0.2:
-    resolution: {integrity: sha512-LcDSEP6Oclb9sTiSyG0MpG0RuKvLDRxCOOt+2sIk+kdk1rMkFU8SRnT0qaNt5zvU0LOV1YXXOvIoZL/sKwabvw==}
-    engines: {node: '>=0.12.18'}
-    hasBin: true
 
   encodeurl@2.0.3:
     resolution: {integrity: sha512-mIteYONiEfc4xWf2F1WXovh1c8npzS00vNeiUPdwFF+QlVJni+gNvpQltLMQhob8rew/bWWc/bGTuUr0EUGt0w==}
@@ -1087,6 +1088,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@11ty/eleventy-navigation@1.0.5':
+    dependencies:
+      dependency-graph: 1.0.0
+
   '@11ty/eleventy-plugin-bundle@3.0.7(posthtml@0.16.7)':
     dependencies:
       '@11ty/eleventy-utils': 2.0.7
@@ -1349,8 +1354,6 @@ snapshots:
       gopd: 1.2.0
 
   ee-first@1.1.1: {}
-
-  ejs@7.0.2: {}
 
   encodeurl@2.0.3: {}
 
