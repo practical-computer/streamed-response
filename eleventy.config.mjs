@@ -1,5 +1,6 @@
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import markdownItAttrs from "markdown-it-attrs";
+import markdownIt from 'markdown-it';
 import { rolldown } from "rolldown"
 
 async function buildJS() {
@@ -23,6 +24,13 @@ export default async function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./src");
   eleventyConfig.addPassthroughCopy("demo/docs/**/*.css")
 
+  let options = {
+		html: true,
+		breaks: true,
+		linkify: true,
+	};
+
+	eleventyConfig.setLibrary("md", markdownIt(options));
   eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(markdownItAttrs) )
 };
 
