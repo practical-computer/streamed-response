@@ -1,0 +1,49 @@
+<wa-card class="code-example-with-demo">
+  <section>
+    <stream-target>
+      <?start name="note-1234-wrapper">
+        <section id="note-1234" class="note">
+          <p>Here is my note</p>
+          <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
+        </section>
+      <?end>
+    </stream-target>
+  </section>
+
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+
+  <wa-tab-group>
+    <wa-tab panel="browser">Browser</wa-tab>
+    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+    <wa-tab-panel name="browser" active>
+{% markdown %}
+```html {.example}
+<stream-target>
+  <?start name="note-1234-wrapper">
+    <section id="note-1234" class="note">
+      <p>Here is my note</p>
+      <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
+    </section>
+  <?end>
+</stream-target>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+
+    <wa-tab-panel name="streamed-response">
+{% markdown %}
+```html{.example}
+<template for="note-1234-wrapper">
+  <wa-card>
+    <header slot="header">This was streamed in from a server</header>
+    <!-- -->
+  </wa-card>
+</template>
+```
+{% endmarkdown %}
+
+    </wa-tab-panel>
+  </wa-tab-group>
+</wa-card>

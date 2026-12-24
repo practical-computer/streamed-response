@@ -1,0 +1,38 @@
+---
+layout: docs
+title: "Targeting content"
+eleventyNavigation:
+  key: "Targeting content"
+  parent: "Examples"
+  order: 3
+---
+{% markdown %}
+Rather than an API for targeting the destination for content, such as:
+- Append
+- Prepend
+- Set Contents
+- Replace
+
+This is **all** done, declaratively, using the browser’s built in `<h2 for>` and `<?marker` processing instructions to handle content targeting.
+
+Below are examples of common targeting rules
+
+## Append
+
+{% endmarkdown %}
+
+{% include "append-example.njk" %}
+
+
+<h2>Prepend</h2>
+
+{% include "prepend-example.njk" %}
+
+<h2>Set Contents</h2>
+
+{% include "set-contents-example.njk" %}
+
+
+<h2>Replace</h2>
+
+{% include "replace-example.njk" %}

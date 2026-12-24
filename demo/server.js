@@ -43,6 +43,29 @@ const routes = {
     streaming: "example-replace-response",
     fallback: "example-fallback-response"
   },
+
+  "/append-example": {
+    target: "favorite-movies-append",
+    streaming: "example-append-response",
+    fallback: "example-fallback-response"
+  },
+
+  "/prepend-example": {
+    target: "favorite-movies-prepend",
+    streaming: "example-prepend-response",
+    fallback: "example-fallback-response"
+  },
+
+  "/set-content-example": {
+    target: "currently-watching-content",
+    streaming: "example-replace-response",
+    fallback: "example-fallback-response"
+  },
+  "/replace-example": {
+    target: "note-1234-wrapper",
+    streaming: "example-replace-response",
+    fallback: "example-fallback-response"
+  },
 }
 
 for (let [route, options] of Object.entries(routes)) {

@@ -1,0 +1,72 @@
+<wa-card class="code-example-with-demo">
+  <section>
+    <stream-target>
+      <section class="wa-stack">
+        <ul class="favorite-movies">
+         	<?marker name="favorite-movies-prepend">
+        	<li>Wildwood</li>
+        	<li>Project Hail Mary</li>
+        </ul>
+
+        <form action="/prepend-example" method="post" data-stream-target class="wa-stack wa-gap-s">
+          <label class="wa-stack wa-gap-0">
+            <p>Last movie you saw</p>
+            <input name="name">
+          </label>
+          <section>
+            <button type="submit">Add</button>
+          </section>
+        </form>
+      </section>
+    </stream-target>
+  </section>
+
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+
+  <wa-tab-group>
+    <wa-tab panel="browser">Browser</wa-tab>
+    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+    <wa-tab-panel name="browser" active>
+{% markdown %}
+```html {.example}
+<section>
+  <stream-target>
+    <section class="wa-stack">
+      <ul class="favorite-movies">
+       	<?marker name="favorite-movies-prepend">
+      	<li>Wildwood</li>
+      	<li>Project Hail Mary</li>
+      </ul>
+
+      <form action="/prepend-example" method="post" data-stream-target class="wa-stack wa-gap-s">
+        <label class="wa-stack wa-gap-0">
+          <p>Last movie you saw</p>
+          <input name="name">
+        </label>
+        <section>
+          <button type="submit">Add</button>
+        </section>
+      </form>
+    </section>
+  </stream-target>
+</section>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+
+    <wa-tab-panel name="streamed-response">
+{% markdown %}
+```html
+<template for="favorite-movies-prepend">
+  <?marker name="favorite-movies-prepend">
+  <li>
+    <p>Streamed in from a server at <code>{{timestamp}}</code>.</p>
+  </li>
+</template>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+  </wa-tab-group>
+</wa-card>
