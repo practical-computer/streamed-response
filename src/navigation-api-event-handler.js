@@ -26,8 +26,8 @@ function getStreamTargetFromElement(element) {
   }
 
   target = (
-    element.closest(tagName) ||
-    getStreamTargetFromID(element.dataset.streamTarget)
+    getStreamTargetFromID(element.dataset.streamTarget) ||
+    element.closest(tagName)
   )
 
   if (isStreamTargetElement(target)) {
