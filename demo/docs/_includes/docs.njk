@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="wa-theme-shoelace wa-palette-bright">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ title }}</title>
     <!-- Theme + color palette -->
-    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/themes/default.css">
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/themes/shoelace.css">
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/color/palettes/bright.css">
 
     <!-- Utility classes ("CSS Utilities") -->
     <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/utilities.css">
@@ -13,8 +14,31 @@
     <!-- CSS reset ("Native Styles") -->
     <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/native.css">
 
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=chivo-mono:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap">
+
     <!-- Web Awesome autoloader -->
     <script type="module" src="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/webawesome.loader.js"></script>
+
+    <!-- Custom theme overrides -->
+    <style>
+      :root {
+        --wa-font-family-body: Figtree, sans-serif;
+        --wa-font-family-heading: Figtree, sans-serif;
+        --wa-font-family-code: "Chivo Mono", monospace;
+        --wa-font-family-longform: Fraunces, serif;
+        --wa-font-weight-body: 400;
+        --wa-font-weight-heading: 800;
+        --wa-font-weight-code: 400;
+        --wa-font-weight-longform: 350;
+        --wa-border-radius-scale: 0.7;
+        --wa-border-width-scale: 1.5;
+        --wa-space-scale: 0.75;
+      }
+    </style>
 
     <script type="module" src="/app.js"></script>
     <script type="module" src="/polyfills.js"></script>
