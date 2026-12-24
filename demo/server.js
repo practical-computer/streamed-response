@@ -40,7 +40,7 @@ const routes = {
 }
 
 for (let [route, options] of Object.entries(routes)) {
-  app.get(route, (req, res) => {
+  app.all(route, (req, res) => {
     let partial
     if (isStreamedResponse(req)) {
       partial = options.streaming
