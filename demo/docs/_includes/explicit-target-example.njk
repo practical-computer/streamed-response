@@ -1,56 +1,60 @@
 <wa-card class="code-example-with-demo">
-  <section class="wa-grid">
-    <wa-card class="wa-stack">
-      <stream-target id="stream-to-target">
-        <section class="wa-stack">
-          <?marker name="update-target">
-        </section>
-      </stream-target>
+  <section class="wa-flank wa-align-items-start container">
+    <section class="wa-stack example-block">
+      {% include "example-section-header.njk" %}
+      <section class="wa-grid">
+        <wa-card class="wa-stack">
+          <stream-target id="stream-to-target">
+            <section class="wa-stack">
+              <?marker name="update-target">
+            </section>
+          </stream-target>
 
-      <form action="/explicit-target" method="post" data-stream-target="stream-to-target" class="wa-stack wa-gap-s">
-        <label class="wa-stack wa-gap-0">
-          <p>Enter your name</p>
-          <input name="name">
-        </label>
-        <section>
-          <button type="submit">Stream in a response</button>
-        </section>
-      </form>
+          <form action="/explicit-target" method="post" data-stream-target="stream-to-target" class="wa-stack wa-gap-s">
+            <label class="wa-stack wa-gap-0">
+              <p>Enter your name</p>
+              <input name="name">
+            </label>
+            <section>
+              <button type="submit">Stream in a response</button>
+            </section>
+          </form>
 
-      <p><a href="/explicit-target?example=param" data-stream-target="other-stream">Load from a link</a></p>
-    </wa-card>
+          <p><a href="/explicit-target?example=param" data-stream-target="other-stream">Load from a link</a></p>
+        </wa-card>
 
-    <wa-card class="wa-stack">
-      <section slot="header">
-        {% markdown %}
-        This is another element altogether, with its own `<stream-target></stream-target>` inside this card.
-        {% endmarkdown %}
-      </section>
-
-      <stream-target id="other-stream" class="wa-stack">
-        <?marker name="update-target">
-        <form action="/explicit-target" method="post" data-stream-target="stream-to-target" class="wa-stack wa-gap-s">
-          <wa-callout>This form sets an explicit <code>data-stream-target</code>, which is what will be targeted instead of the ancestor <code>&lt;stream-target&gt;&lt;/stream-target&gt;</code></wa-callout>
-          <label class="wa-stack wa-gap-0">
-            <p>Enter your name</p>
-            <input name="name">
-          </label>
-          <section>
-            <button type="submit">Stream in a response</button>
+        <wa-card class="wa-stack">
+          <section slot="header">
+            {% markdown %}
+            This is another element altogether, with its own `<stream-target></stream-target>` inside this card.
+            {% endmarkdown %}
           </section>
-        </form>
-      </stream-target>
-    </wa-card>
-  </section>
 
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-summary-slot.njk" %}
+          <stream-target id="other-stream" class="wa-stack">
+            <?marker name="update-target">
+            <form action="/explicit-target" method="post" data-stream-target="stream-to-target" class="wa-stack wa-gap-s">
+              <wa-callout>This form sets an explicit <code>data-stream-target</code>, which is what will be targeted instead of the ancestor <code>&lt;stream-target&gt;&lt;/stream-target&gt;</code></wa-callout>
+              <label class="wa-stack wa-gap-0">
+                <p>Enter your name</p>
+                <input name="name">
+              </label>
+              <section>
+                <button type="submit">Stream in a response</button>
+              </section>
+            </form>
+          </stream-target>
+        </wa-card>
+      </section>
+    </section>
 
-  <wa-tab-group>
-    <wa-tab panel="browser">Browser</wa-tab>
-    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+    <section class="code-block wa-stack">
+      {% include "code-section-header.njk" %}
 
-    <wa-tab-panel name="browser" active>
+      <wa-tab-group>
+        <wa-tab panel="browser">Browser</wa-tab>
+        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+        <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
 <section class="wa-grid">
@@ -94,10 +98,12 @@
 </section>
 ```
 {% endmarkdown %}
-    </wa-tab-panel>
+        </wa-tab-panel>
 
-    <wa-tab-panel name="streamed-response">
-      {% include "basic-streaming-response.njk" %}
-    </wa-tab-panel>
-  </wa-tab-group>
+        <wa-tab-panel name="streamed-response">
+          {% include "basic-streaming-response.njk" %}
+        </wa-tab-panel>
+      </wa-tab-group>
+    </section>
+  </section>
 </wa-card>

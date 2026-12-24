@@ -1,50 +1,54 @@
 <wa-card class="code-example-with-demo">
-  <section>
-    <stream-target>
-      <section class="wa-stack">
-        <?marker name="example-1">
+  <section class="wa-flank wa-align-items-start container">
+    <section class="wa-stack example-block">
+      {% include "example-section-header.njk" %}
+      <section>
+        <stream-target>
+          <section class="wa-stack">
+            <?marker name="example-1">
 
-        <form action="/example-1" method="post" data-stream-target class="wa-stack wa-gap-s">
-          <label class="wa-stack wa-gap-0">
-            <p>Enter your name</p>
-            <input name="name">
-          </label>
-          <section>
-            <button type="submit">Stream in a response</button>
+            <form action="/example-1" method="post" data-stream-target class="wa-stack wa-gap-s">
+              <label class="wa-stack wa-gap-0">
+                <p>Enter your name</p>
+                <input name="name">
+              </label>
+              <section>
+                <button type="submit">Stream in a response</button>
+              </section>
+            </form>
+
+            <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
+
+            <wa-divider></wa-divider>
+
+            <p class="wa-caption-m">Non-streaming versions</p>
+
+            <!-- Regular form -->
+            <form action="/example-1" method="post" class="wa-stack wa-gap-s">
+              <label class="wa-stack wa-gap-0">
+                <p>Enter your name</p>
+                <input name="name">
+              </label>
+              <section>
+                <button type="submit">Regular Submit</button>
+              </section>
+            </form>
+
+            <!-- Regular link -->
+            <p><a href="/example-1?example=param">Regular link</a></p>
           </section>
-        </form>
-
-        <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
-
-        <wa-divider></wa-divider>
-
-        <p class="wa-caption-m">Non-streaming versions</p>
-
-        <!-- Regular form -->
-        <form action="/example-1" method="post" class="wa-stack wa-gap-s">
-          <label class="wa-stack wa-gap-0">
-            <p>Enter your name</p>
-            <input name="name">
-          </label>
-          <section>
-            <button type="submit">Regular Submit</button>
-          </section>
-        </form>
-
-        <!-- Regular link -->
-        <p><a href="/example-1?example=param">Regular link</a></p>
+        </stream-target>
       </section>
-    </stream-target>
-  </section>
+    </section>
 
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-summary-slot.njk" %}
+    <section class="code-block wa-stack">
+      {% include "code-section-header.njk" %}
 
-  <wa-tab-group>
-    <wa-tab panel="browser">Browser</wa-tab>
-    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+      <wa-tab-group>
+        <wa-tab panel="browser">Browser</wa-tab>
+        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <wa-tab-panel name="browser" active>
+        <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
 <stream-target>
@@ -74,10 +78,12 @@
 </stream-target>
 ```
 {% endmarkdown %}
-    </wa-tab-panel>
+        </wa-tab-panel>
 
-    <wa-tab-panel name="streamed-response">
-      {% include "basic-streaming-response.njk" %}
-    </wa-tab-panel>
-  </wa-tab-group>
+        <wa-tab-panel name="streamed-response">
+          {% include "basic-streaming-response.njk" %}
+        </wa-tab-panel>
+      </wa-tab-group>
+    </section>
+  </section>
 </wa-card>

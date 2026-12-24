@@ -1,19 +1,5 @@
 wa-card.code-example-with-demo {
-  &::part(footer){
-    padding: 0;
-  }
-
-  wa-details.code-block {
-    &::part(header), &::part(content) {
-      padding: 0;
-    }
-
-    &::part(header) {
-      padding-block: var(--wa-space-s);
-    }
-
-    &::part(header), wa-code-highlighter::part(pre) {
-      padding-inline: var(--wa-space-m);
-    }
+  .example-block {
+    min-inline-size: 30ch;
   }
 }

@@ -1,62 +1,66 @@
 <wa-card class="code-example-with-demo">
-  <section>
-    <stream-target>
-      <wa-card>
-        <header slot="header">Currently watching</header>
-        <section class="wa-stack">
-        	<?start name="currently-watching-content">
-        		<figure><img src="https://picsum.photos/200/300"></figure>
-        	<?end>
+  <section class="wa-flank wa-align-items-start container">
+    <section class="wa-stack example-block">
+      {% include "example-section-header.njk" %}
+      <section>
+        <stream-target>
+          <wa-card>
+            <header slot="header">Currently watching</header>
+            <section class="wa-stack">
+            	<?start name="currently-watching-content">
+            		<figure><img src="https://picsum.photos/200/300"></figure>
+            	<?end>
 
-         <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
-           <label class="wa-stack wa-gap-0">
-             <p>What are you watching?</p>
-             <input name="name">
-           </label>
-           <section>
-             <button type="submit">Refresh</button>
-           </section>
-         </form>
-        </section>
-      </wa-card>
-    </stream-target>
-  </section>
+             <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
+               <label class="wa-stack wa-gap-0">
+                 <p>What are you watching?</p>
+                 <input name="name">
+               </label>
+               <section>
+                 <button type="submit">Refresh</button>
+               </section>
+             </form>
+            </section>
+          </wa-card>
+        </stream-target>
+      </section>
+    </section>
 
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-summary-slot.njk" %}
+    <section class="code-block wa-stack">
+      {% include "code-section-header.njk" %}
 
-  <wa-tab-group>
-    <wa-tab panel="browser">Browser</wa-tab>
-    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+      <wa-tab-group>
+        <wa-tab panel="browser">Browser</wa-tab>
+        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <wa-tab-panel name="browser" active>
+        <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
 <stream-target>
   <wa-card>
     <header slot="header">Currently watching</header>
     <section class="wa-stack">
-    	<?start name="currently-watching-content">
+     	<?start name="currently-watching-content">
     		<figure><img src="https://picsum.photos/200/300"></figure>
-    	<?end>
+     	<?end>
 
-     <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
-       <label class="wa-stack wa-gap-0">
-         <p>What are you watching?</p>
-         <input name="name">
-       </label>
-       <section>
-         <button type="submit">Refresh</button>
-       </section>
-     </form>
+      <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
+        <label class="wa-stack wa-gap-0">
+          <p>What are you watching?</p>
+          <input name="name">
+        </label>
+        <section>
+          <button type="submit">Refresh</button>
+        </section>
+      </form>
     </section>
   </wa-card>
 </stream-target>
 ```
 {% endmarkdown %}
-    </wa-tab-panel>
+        </wa-tab-panel>
 
-    <wa-tab-panel name="streamed-response">
+        <wa-tab-panel name="streamed-response">
 {% markdown %}
 ```html{.example}
 <template for="currently-watching-content">
@@ -69,7 +73,8 @@
 </template>
 ```
 {% endmarkdown %}
-
-    </wa-tab-panel>
-  </wa-tab-group>
+        </wa-tab-panel>
+      </wa-tab-group>
+    </section>
+  </section>
 </wa-card>

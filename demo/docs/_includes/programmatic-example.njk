@@ -1,27 +1,31 @@
 <wa-card class="code-example-with-demo">
-  <section class="wa-stack">
-    <stream-target id="my-custom-id">
-      <?marker name="example-1">
-    </stream-target>
-    <section class="wa-stack">
-      <p><button id="programmatic-button" type="button">Button that triggers a programmatic navigation</button></p>
+  <section class="wa-flank wa-align-items-start container">
+    <section class="wa-stack example-block">
+      {% include "example-section-header.njk" %}
+      <section class="wa-stack">
+        <stream-target id="my-custom-id">
+          <?marker name="example-1">
+        </stream-target>
+        <section class="wa-stack">
+          <p><button id="programmatic-button" type="button">Button that triggers a programmatic navigation</button></p>
 
-      <script>
-        document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
-          navigation.navigate("/example-1?programmatic=true", { info: { streamTarget: "my-custom-id" }})
-        })
-      </script>
+          <script>
+            document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
+              navigation.navigate("/example-1?programmatic=true", { info: { streamTarget: "my-custom-id" }})
+            })
+          </script>
+        </section>
+      </section>
     </section>
-  </section>
 
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-summary-slot.njk" %}
+    <section class="code-block wa-stack">
+      {% include "code-section-header.njk" %}
 
-  <wa-tab-group>
-    <wa-tab panel="browser">Browser</wa-tab>
-    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+      <wa-tab-group>
+        <wa-tab panel="browser">Browser</wa-tab>
+        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <wa-tab-panel name="browser" active>
+        <wa-tab-panel name="browser" active>
 {% markdown %}
 ```js {.example}
 navigation.navigate("/example", {
@@ -29,10 +33,12 @@ navigation.navigate("/example", {
 })
 ```
 {% endmarkdown %}
-    </wa-tab-panel>
+        </wa-tab-panel>
 
-    <wa-tab-panel name="streamed-response">
-      {% include "basic-streaming-response.njk" %}
-    </wa-tab-panel>
-  </wa-tab-group>
+        <wa-tab-panel name="streamed-response">
+          {% include "basic-streaming-response.njk" %}
+        </wa-tab-panel>
+      </wa-tab-group>
+    </section>
+  </section>
 </wa-card>

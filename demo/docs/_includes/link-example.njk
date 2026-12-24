@@ -1,22 +1,26 @@
 <wa-card class="code-example-with-demo">
-  <section>
-    <stream-target>
-      <section class="wa-stack">
-        <?marker name="example-1">
+  <section class="wa-flank wa-align-items-start container">
+    <section class="wa-stack example-block">
+      {% include "example-section-header.njk" %}
+      <section>
+        <stream-target>
+          <section class="wa-stack">
+            <?marker name="example-1">
 
-        <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
+            <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
+          </section>
+        </stream-target>
       </section>
-    </stream-target>
-  </section>
+    </section>
 
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-summary-slot.njk" %}
+    <section class="code-block wa-stack">
+      {% include "code-section-header.njk" %}
 
-  <wa-tab-group>
-    <wa-tab panel="browser">Browser</wa-tab>
-    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+      <wa-tab-group>
+        <wa-tab panel="browser">Browser</wa-tab>
+        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <wa-tab-panel name="browser" active>
+        <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
 <stream-target>
@@ -27,11 +31,13 @@
   </section>
 </stream-target>
 ```
-{% endmarkdown %}
-    </wa-tab-panel>
+    {% endmarkdown %}
+        </wa-tab-panel>
 
-    <wa-tab-panel name="streamed-response">
-      {% include "basic-streaming-response.njk" %}
-    </wa-tab-panel>
-  </wa-tab-group>
+        <wa-tab-panel name="streamed-response">
+          {% include "basic-streaming-response.njk" %}
+        </wa-tab-panel>
+      </wa-tab-group>
+    </section>
+  </section>
 </wa-card>
