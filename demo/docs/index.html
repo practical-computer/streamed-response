@@ -11,36 +11,7 @@ eleventyNavigation:
   It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<w?marker` processing instructions with content that is defined later:
 {% endmarkdown %}
 
-<wa-card class="code-example-with-demo">
-  <section>
-    <div>
-      <?marker name="placeholder">
-    </div>
-
-    ...
-
-    <template for="placeholder">
-      Here is some <em>HTML content</em>!
-    </template>
-  </section>
-
-  <wa-details slot="footer" appearance="plain" open class="code-block">
-  {% include "code-section-header.njk" %}
-  {% markdown %}
-  ```html {.example}
-    <div>
-      <?marker name="placeholder">
-    </div>
-
-    ...
-
-    <template for="placeholder">
-      Here is some <em>HTML content</em>!
-    </template>
-  ```
-  {% endmarkdown %}
-  </wa-details>
-</wa-card>
+{% include "template-example.njk" %}
 
 {% markdown %}
 
