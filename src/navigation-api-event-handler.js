@@ -17,11 +17,18 @@ function getStreamTargetFromID(id) {
 
 function getStreamTargetFromElement(element) {
   let target
-  if (element.dataset.streamTarget) {
-    return getStreamTargetFromID(element.dataset.streamTarget)
+
+  if (element.dataset.streamTarget == undefined) {
+    if (element.form) {
+      return getStreamTargetFromElement(element.form)
+    }
+    return null;
   }
 
-  target = element.closest(tagName)
+  target = (
+    element.closest(tagName) ||
+    getStreamTargetFromID(element.dataset.streamTarget)
+  )
 
   if (isStreamTargetElement(target)) {
     return target
