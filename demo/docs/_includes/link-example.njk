@@ -1,0 +1,37 @@
+<wa-card class="code-example-with-demo">
+  <section>
+    <stream-target>
+      <section class="wa-stack">
+        <?marker name="example-1">
+
+        <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
+      </section>
+    </stream-target>
+  </section>
+
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+
+  <wa-tab-group>
+    <wa-tab panel="browser">Browser</wa-tab>
+    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+    <wa-tab-panel name="browser" active>
+{% markdown %}
+```html {.example}
+<stream-target>
+  <section class="wa-stack">
+    <?marker name="example-1">
+
+    <p><a href="/example-1?example=param">Load from a link</a></p>
+  </section>
+</stream-target>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+
+    <wa-tab-panel name="streamed-response">
+      {% include "basic-streaming-response.njk" %}
+    </wa-tab-panel>
+  </wa-tab-group>
+</wa-card>

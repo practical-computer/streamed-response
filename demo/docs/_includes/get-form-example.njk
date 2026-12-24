@@ -1,0 +1,53 @@
+<wa-card class="code-example-with-demo">
+  <section>
+    <stream-target>
+      <section class="wa-stack">
+        <?marker name="example-1">
+
+        <form action="/example-1" method="get" data-stream-target class="wa-stack wa-gap-s">
+          <label class="wa-stack wa-gap-0">
+            <p>Search for something</p>
+            <input name="name">
+          </label>
+          <section>
+            <button type="submit">Stream in a response</button>
+          </section>
+        </form>
+      </section>
+    </stream-target>
+  </section>
+
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+
+  <wa-tab-group>
+    <wa-tab panel="browser">Browser</wa-tab>
+    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+    <wa-tab-panel name="browser" active>
+{% markdown %}
+```html {.example}
+<stream-target>
+  <section class="wa-stack">
+    <?marker name="example-1">
+
+    <form action="/example-1" method="get" data-stream-target class="wa-stack wa-gap-s">
+      <label class="wa-stack wa-gap-0">
+        <p>Search for something</p>
+        <input name="name">
+      </label>
+      <section>
+        <button type="submit">Stream in a response</button>
+      </section>
+    </form>
+  </section>
+</stream-target>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+
+    <wa-tab-panel name="streamed-response">
+      {% include "basic-streaming-response.njk" %}
+    </wa-tab-panel>
+  </wa-tab-group>
+</wa-card>
