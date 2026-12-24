@@ -1,0 +1,12 @@
+<wa-dialog label="Example Error" open>
+  <p>This is an example of a basic error dialog being shown after a failed request.</p>
+
+  <dl>
+    <dt>Request Time</dt>
+    <dd><code>{{timestamp}}</code></dd>
+    <dt>Query Params</dt>
+    <wa-code-highlighter language="json">{{ query | dump }}</wa-code-highlighter>
+    <dt>Request Body</dt>
+    <wa-code-highlighter language="json">{{ body | dump }}</wa-code-highlighter>
+  </dl>
+</wa-dialog>

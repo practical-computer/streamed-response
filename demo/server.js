@@ -79,6 +79,17 @@ for (let [route, options] of Object.entries(routes)) {
 
     res.render(partial, { target: options.target, query: req.query, body: req.body, timestamp: Temporal.Now.plainDateTimeISO() })
   })
+
+  app.all("/error-example", (req, res) => {
+    let partial
+    if (isStreamedResponse(req)) {
+      partial = "example-error-response"
+    } else {
+      partial = "example-fallback-response"
+    }
+
+    res.status(500).render(partial, { query: req.query, body: req.body, timestamp: Temporal.Now.plainDateTimeISO() })
+  })
 }
 
 app.listen(port, () => {

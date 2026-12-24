@@ -6,14 +6,16 @@ eleventyNavigation:
   order: 4
 ---
 
-## Setting up the MIME type
+<h2>Setting up the MIME type</h2>
 
 <wa-callout>
-  See the MIME type documentation for more details
+  <a href="/mime-ty[e">See the MIME type documentation for more details</a>
 </wa-callout>
 
+{% markdown %}
 * Properly detect requests that `Accepts` the streamed responses MIME type
 * For a streamed response, set the `Content-Type` to the MIME Type
+
 
 ## Do not use other content types as fallbacks
 
@@ -22,3 +24,10 @@ It is **not recommended** to support or render any other content types for reque
 ## Progressive Enhancement
 
 Since the `Navigation API` is used to craft a new request on existing elements that trigger navigations, it is highly recommended to add HTML fallbacks for routes that take in Streamed Responses. This can be as simple as a redirect or rendering a fallback page, but it allows the site to progressively enhance based on browser support.
+
+## Make sure you setup error responses
+
+Since Streamed Responses simply append the content that the server provides, it is essential that the server has at least a *baseline* repsonse for common errors like 404s or 5xx errors.
+{% endmarkdown %}
+
+{% include "error-example.njk" %}
