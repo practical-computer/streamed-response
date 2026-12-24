@@ -7,7 +7,7 @@ function isStreamTargetElement(element) {
 }
 
 function getStreamTargetFromID(id) {
-  target = document.getElementById(id)
+  const target = document.getElementById(id)
   if (isStreamTargetElement(target)) {
     return target
   } else {
