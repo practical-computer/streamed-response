@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="wa-theme-shoelace wa-palette-bright">
+<html lang="en" class="wa-theme-shoelace wa-palette-bright" data-fa-kit-code="d17b40aa41">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,10 +51,16 @@
         <section class="wa-flank:end">
           <h1 class="wa-heading-xl">Streamed Responses</h1>
 
-          <wa-tooltip for="color-scheme-button">Toggle Light/Dark</wa-tooltip>
-          <wa-button id="color-scheme-button" appearance="plain" pill>
-            <wa-icon name="moon-stars" label="Toggle color scheme" variant="regular" class="wa-font-size-l"></wa-icon>
-          </wa-button>
+          <section class="wa-cluster">
+            <wa-tooltip for="color-scheme-button">Toggle Light/Dark</wa-tooltip>
+            <wa-button id="color-scheme-button" appearance="plain" pill>
+              <wa-icon name="moon-stars" label="Toggle color scheme" variant="regular" class="wa-font-size-l"></wa-icon>
+            </wa-button>
+
+            <a class="wa-button wa-plain wa-pill" href="https://github.com/practical-computer/streamed-response" target="_blank">
+              <wa-icon name="github" label="Toggle color scheme" family="brands" class="wa-font-size-l"></wa-icon>
+            </a>
+          </section>
         </section>
       </header>
       <nav slot="navigation">
