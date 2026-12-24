@@ -41,6 +41,7 @@ async function fetchStreamedResponse(navigationEvent, streamTarget) {
   }
 
   navigationEvent.intercept({
+    scroll: "manual",
     async precommitHandler(controller) {
       try {
         const response = await fetch(navigationEvent.destination.url, {
