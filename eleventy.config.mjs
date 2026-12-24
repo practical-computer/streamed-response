@@ -14,7 +14,7 @@ markdownLibrary.use(markdownItAttrs)
 
 const markdownShortcode = (children) => {
   const content = markdownLibrary.render(children);
-  return outdent`<div>${content}</div>`;
+  return outdent`${content}`;
 };
 
 async function buildJS() {
