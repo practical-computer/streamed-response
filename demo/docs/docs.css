@@ -1,3 +1,33 @@
+wa-page {
+  [slot="header"] {
+    padding-block-end: var(--wa-space-0);
+  }
+
+  &::part(header) {
+    border-block-end: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
+  }
+
+  > main {
+    padding: var(--wa-space-xl)
+  }
+
+  &::part(navigation-desktop) {
+    border-inline-end: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
+  }
+
+  [slot="navigation"] {
+    a {
+      font-weight: var(--wa-font-weight-bold);
+      text-decoration: none;
+    }
+
+    > ul > li {
+      list-style: none;
+      margin-inline-start: 0;
+    }
+  }
+}
+
 wa-card.code-example-with-demo {
   .example-block {
     min-inline-size: 30ch;

@@ -49,7 +49,10 @@
     <wa-page>
       <header slot="header" class="wa-stack">
         <section class="wa-flank:end">
-          <h1 class="wa-heading-xl">Streamed Responses</h1>
+          <section class="wa-cluster wa-align-items-end">
+            <h1 class="wa-heading-xl">Streamed Responses</h1>
+            <p class="wa-caption-s">An opt-in way to load HTML from the server</p>
+          </section>
 
           <section class="wa-cluster">
             <wa-tooltip for="color-scheme-button">Toggle Light/Dark</wa-tooltip>
@@ -64,9 +67,7 @@
         </section>
       </header>
       <nav slot="navigation">
-        <ul>
-          {{ collections.all | eleventyNavigation | eleventyNavigationToHtml | safe }}
-        </ul>
+        {{ collections.all | eleventyNavigation | eleventyNavigationToHtml({listClass: 'wa-stack wa-gap-s'}) | safe }}
       </nav>
       <main class="wa-stack">
         {% if title %}
