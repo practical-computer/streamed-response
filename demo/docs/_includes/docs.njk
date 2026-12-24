@@ -39,7 +39,9 @@
         </ul>
       </nav>
       <main class="wa-stack">
-        <h1>{{title}}</h1>
+        {% if title %}
+          <h1>{{title}}</h1>
+        {% endif %}
         {{ content | safe }}
       </main>
     </wa-page>
