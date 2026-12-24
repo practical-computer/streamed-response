@@ -14,15 +14,21 @@
           </section>
         </form>
 
-        <p><a href="/example-1?example=param">Load from a link</a></p>
+        <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
 
         <wa-divider></wa-divider>
 
+        <p class="wa-caption-m">Non-streaming versions</p>
+
         <!-- Regular form -->
-        <form action="/example-1" method="post">
-          <label>Fallback name</label>
-          <input name="name">
-          <button type="submit">Stream in a response</button>
+        <form action="/example-1" method="post" class="wa-stack wa-gap-s">
+          <label class="wa-stack wa-gap-0">
+            <p>Enter your name</p>
+            <input name="name">
+          </label>
+          <section>
+            <button type="submit">Regular Submit</button>
+          </section>
         </form>
 
         <!-- Regular link -->
@@ -33,33 +39,45 @@
 
   <wa-details slot="footer" appearance="plain" open class="code-block">
   {% include "code-summary-slot.njk" %}
-  {% markdown %}
-  ```html {.example}
-  <stream-target>
-    <?marker name="example-1">
 
-    <!-- Form that streams a response -->
-    <form action="/example-1" method="post" data-stream-target>
-      <label>Enter your name</label>
-      <input name="name">
-      <button type="submit">Stream in a response</button>
-    </form>
+  <wa-tab-group>
+    <wa-tab panel="browser">Browser</wa-tab>
+    <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <!-- Link that streams a response -->
-    <p><a href="/example-1?example=param">Load from a link</a></p>
+    <wa-tab-panel name="browser" active>
+{% markdown %}
+```html {.example}
+<stream-target>
+  <?marker name="example-1">
 
-    <wa-divider></wa-divider>
+  <!-- Form that streams a response -->
+  <form action="/example-1" method="post" data-stream-target>
+    <label>Enter your name</label>
+    <input name="name">
+    <button type="submit">Stream in a response</button>
+  </form>
 
-    <!-- Regular form -->
-    <form action="/example-1" method="post">
-      <label>Fallback name</label>
-      <input name="name">
-      <button type="submit">Stream in a response</button>
-    </form>
+  <!-- Link that streams a response -->
+  <p><a href="/example-1?example=param">Load from a link</a></p>
 
-    <!-- Regular link -->
-    <p><a href="/example-1?example=param">Regular link</a></p>
-  </stream-target>
-  ```
-  {% endmarkdown %}
+  <wa-divider></wa-divider>
+
+  <!-- Regular form -->
+  <form action="/example-1" method="post">
+    <label>Fallback name</label>
+    <input name="name">
+    <button type="submit">Stream in a response</button>
+  </form>
+
+  <!-- Regular link -->
+  <p><a href="/example-1?example=param">Regular link</a></p>
+</stream-target>
+```
+{% endmarkdown %}
+    </wa-tab-panel>
+
+    <wa-tab-panel name="streamed-response">
+      {% include "basic-streaming-response.njk" %}
+    </wa-tab-panel>
+  </wa-tab-group>
 </wa-card>

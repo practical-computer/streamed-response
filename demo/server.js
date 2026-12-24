@@ -37,6 +37,12 @@ const routes = {
     streaming: "example-replace-response",
     fallback: "example-fallback-response"
   },
+
+  "/explicit-target": {
+    target: "update-target",
+    streaming: "example-replace-response",
+    fallback: "example-fallback-response"
+  },
 }
 
 for (let [route, options] of Object.entries(routes)) {
