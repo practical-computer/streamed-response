@@ -1,0 +1,65 @@
+<wa-card class="code-example-with-demo">
+  <section>
+    <stream-target>
+      <section class="wa-stack">
+        <?marker name="example-1">
+
+        <form action="/example-1" method="post" data-stream-target class="wa-stack wa-gap-s">
+          <label class="wa-stack wa-gap-0">
+            <p>Enter your name</p>
+            <input name="name">
+          </label>
+          <section>
+            <button type="submit">Stream in a response</button>
+          </section>
+        </form>
+
+        <p><a href="/example-1?example=param">Load from a link</a></p>
+
+        <wa-divider></wa-divider>
+
+        <!-- Regular form -->
+        <form action="/example-1" method="post">
+          <label>Fallback name</label>
+          <input name="name">
+          <button type="submit">Stream in a response</button>
+        </form>
+
+        <!-- Regular link -->
+        <p><a href="/example-1?example=param">Regular link</a></p>
+      </section>
+    </stream-target>
+  </section>
+
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+  {% markdown %}
+  ```html {.example}
+  <stream-target>
+    <?marker name="example-1">
+
+    <!-- Form that streams a response -->
+    <form action="/example-1" method="post" data-stream-target>
+      <label>Enter your name</label>
+      <input name="name">
+      <button type="submit">Stream in a response</button>
+    </form>
+
+    <!-- Link that streams a response -->
+    <p><a href="/example-1?example=param">Load from a link</a></p>
+
+    <wa-divider></wa-divider>
+
+    <!-- Regular form -->
+    <form action="/example-1" method="post">
+      <label>Fallback name</label>
+      <input name="name">
+      <button type="submit">Stream in a response</button>
+    </form>
+
+    <!-- Regular link -->
+    <p><a href="/example-1?example=param">Regular link</a></p>
+  </stream-target>
+  ```
+  {% endmarkdown %}
+</wa-card>

@@ -1,34 +1,59 @@
 ---
 layout: docs
-title: "Home"
 eleventyNavigation:
   key: "Home"
   order: 1
 ---
 
 {% markdown %}
-Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
+  Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
 
-It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later:
+  It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<w?marker` processing instructions with content that is defined later:
+{% endmarkdown %}
 
-```html {.example}
-  <div>
-    <?marker name="placeholder">
-  </div>
+<wa-card class="code-example-with-demo">
+  <section>
+    <div>
+      <?marker name="placeholder">
+    </div>
 
-  ...
+    ...
 
-  <template for="placeholder">
-    Here is some <em>HTML content</em>!
-  </template>
-```
+    <template for="placeholder">
+      Here is some <em>HTML content</em>!
+    </template>
+  </section>
 
-Standard links and forms can be designated to request streamed responses:
+  <wa-details slot="footer" appearance="plain" open class="code-block">
+  {% include "code-summary-slot.njk" %}
+  {% markdown %}
+  ```html {.example}
+    <div>
+      <?marker name="placeholder">
+    </div>
 
-```html {.example}
-<a href="/example" data-stream-target>...</a>
-<form action="/example" data-stream-target>...</form>
-```
+    ...
+
+    <template for="placeholder">
+      Here is some <em>HTML content</em>!
+    </template>
+  ```
+  {% endmarkdown %}
+  </wa-details>
+</wa-card>
+
+{% markdown %}
+
+  ## Opt-in
+
+  Standard links and forms can be designated to request streamed responses:
+{% endmarkdown %}
+
+{% include "basic-streaming-example.njk" %}
+
+{% markdown %}
+
+## Familiar Pattern
 
 Similar to modern `form` elements, the `stream-target` can be an ancestor, or decoupled from the triggering element:
 
@@ -45,11 +70,15 @@ Similar to modern `form` elements, the `stream-target` can be an ancestor, or de
 <a href="/example" data-stream-target="my-custom-id">...</a>
 ```
 
+## Programmatic support
+
 Programmatic calls are also supported by setting a `streamTarget` in their `info`:
 
 ```js {.example}
 navigation.navigate("/example", { info: { streamTarget: "my-custom-id" }})
 ```
+
+## A single event handler
 
 Event handlers on the `Navigation API` wait for `navigate` events sourced from these designated elements or programmatic calls, then make a `fetch` request for a streamed response. The response is appended to the `<stream-target>`:
 
@@ -69,7 +98,9 @@ navigation.addEventListener("navigate", (event) => {
 })
 ```
 
-And that's...kind of it? With this approach:
+## And that's...kind of it?
+
+With this approach:
 * You don't need to write a lot of boilerplate code
 * You don't need to invest or mitigate a library's networking stack
 * You get to use the exact client-side libraries and tools you want to
@@ -77,9 +108,9 @@ And that's...kind of it? With this approach:
 * Progressive enhancement and reusing your HTML are baked in, since it's all HTML
 * AJAX, `fetch`, `form`, link navigations are all supported, since they all funnel through the `Navigation API`
 
-Want to learn more?
-- Read the ethos
+## Want to learn more?
+- [Read the ethos](/ethos)
 - [See some examples](/examples)
-- Review the Prior Art and References
+- [Review the Prior Art and References](/prior-art)
 
 {% endmarkdown %}
